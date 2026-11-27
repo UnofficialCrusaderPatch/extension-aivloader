@@ -226,7 +226,7 @@ local function setAivForAi(ai, castle, newFileName, configured)
   else
     if overwriteTooLong(newFileName) then
       if configured then reportCastleFailure(aiName, "The file path is too long.") end
-      return
+      return false
     end
   
     writeCString(stringBuffer, newFileName)
@@ -235,7 +235,7 @@ local function setAivForAi(ai, castle, newFileName, configured)
     if newCastleStat < 0 then
       log(WARNING, string.format("Unable to set castle for AI '%s': Castle file not loadable.", aiName))
       if configured then reportCastleFailure(aiName, "Check the castle file.") end
-      return
+      return false
     end
     
     setToExistingCastle = true
@@ -247,7 +247,7 @@ local function setAivForAi(ai, castle, newFileName, configured)
   core.writeInteger(castleStatPtr, newCastleStat)
   
   if not castlePresenceChanged then
-    return -- nothing else to change
+    return true
   end
   
   local numberOfCastlesPtr = getNumberOfCastlesPerAiPtr(aiIndex)
@@ -261,6 +261,7 @@ local function setAivForAi(ai, castle, newFileName, configured)
   
   core.writeInteger(numberOfCastlesPtr, currentNumberOfThisAIsCastles)
   setAIWithCastleActive(aiIndex, currentNumberOfThisAIsCastles > 0)
+  return true
 end
 
 local earlyCastleReported = false
@@ -410,10 +411,15 @@ return {
       setAivForAi(ai, i, nil)
     end
   end,
+  -- Return the number of custom layouts applied; disabling a slot does not count.
   setMultipleAIVForAi = function(self, ai, castleToPathTable)
-    if not isInit(true) then return end
+    if not isInit() then return 0 end
+    local applied = 0
     for castleIndex, filePath in pairs(castleToPathTable) do
-      setAivForAi(ai, castleIndex, filePath)
+      if setAivForAi(ai, castleIndex, filePath) and filePath ~= "" then
+        applied = applied + 1
+      end
     end
+    return applied
   end,
 }
