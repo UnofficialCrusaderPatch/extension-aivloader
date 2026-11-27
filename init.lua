@@ -295,7 +295,7 @@ local function enableFairCastleChoice()
   local scoreSite = uniqueScan("3D 3F 42 0F 00 74 36")
   local chooseSite = uniqueScan("7C 0A C7 43 14 01 00 00 00 89 43 10")
   if rngSite == nil or scoreSite == nil or chooseSite == nil then
-    log(WARNING, "aivloader: castle choice code not found or not unique, fair castle choice stays off")
+    log(ERROR, "Fair castle selection is off. The castle choice code could not be verified.")
     return
   end
   local rngPtr = core.readInteger(rngSite + 3)
