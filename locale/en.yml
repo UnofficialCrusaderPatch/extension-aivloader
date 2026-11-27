@@ -1,5 +1,6 @@
 tags.ai: AI
 tags.aiv: AI castles
 tags.tools: Tools
-fair_castle_choice: 'Fair AI castle choice'
-fair_castle_choice_descr: 'If several castle layouts fit an AI''s start position equally well, it picks one of them at random with the game''s random number. Without this option the game mostly picks the first of the tied layouts.'
+fair_castle_choice: "Random choice between equally fitting AI castles"
+fair_castle_choice_descr: "When several layouts fit an AI start equally well, pick one at random."
+ai: AI

@@ -3,3 +3,4 @@ tags.aiv: KI-Burgen
 tags.tools: Werkzeuge
 fair_castle_choice: 'Faire KI-Burgwahl'
 fair_castle_choice_descr: 'Passen mehrere Burgpläne gleich gut zur Startposition einer KI, wählt sie einen davon mit der Zufallszahl des Spiels. Ohne diese Option nimmt das Spiel bei Gleichstand meist den ersten.'
+ai: KI

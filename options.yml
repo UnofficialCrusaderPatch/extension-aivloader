@@ -3,7 +3,7 @@ meta:
 options:
 - name: fair_castle_choice
   category:
-  - '{{tags.ai}}'
+  - '{{ai}}'
   display: UCP2Switch
   header: '{{fair_castle_choice}}'
   text: '{{fair_castle_choice_descr}}'

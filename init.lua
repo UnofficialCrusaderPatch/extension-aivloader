@@ -100,6 +100,14 @@ local stringBuffer = core.allocate(1001)
 
 --[[ functions ]]--
 
+local failedCastles = {}
+
+local function reportCastleFailure(aiName, reason)
+  if failedCastles[aiName] then return end
+  failedCastles[aiName] = true
+  log(ERROR, string.format("A custom castle for AI '%s' could not be loaded. %s", aiName, reason))
+end
+
 local function overwriteTooLong(overwrite)
   if overwrite:len() > 1000 then
     log(WARNING, "Path to long. Max length is 1000 chars. Can not set overwrite: " .. overwrite)
@@ -199,7 +207,7 @@ local function setAIWithCastleActive(index, active)
 end
 
 
-local function setAivForAi(ai, castle, newFileName)
+local function setAivForAi(ai, castle, newFileName, configured)
   local aiIndex, aiName, castleIndex = validateAiAndCastleValues(ai, castle)
   local defaultAiPath = createDefaultAIVPath(aiName, castleIndex)
   
@@ -217,6 +225,7 @@ local function setAivForAi(ai, castle, newFileName)
     setToExistingCastle = doesVanillaCastleExist(newCastleStat)
   else
     if overwriteTooLong(newFileName) then
+      if configured then reportCastleFailure(aiName, "The file path is too long.") end
       return
     end
   
@@ -225,6 +234,7 @@ local function setAivForAi(ai, castle, newFileName)
     
     if newCastleStat < 0 then
       log(WARNING, string.format("Unable to set castle for AI '%s': Castle file not loadable.", aiName))
+      if configured then reportCastleFailure(aiName, "Check the castle file.") end
       return
     end
     
@@ -253,8 +263,13 @@ local function setAivForAi(ai, castle, newFileName)
   setAIWithCastleActive(aiIndex, currentNumberOfThisAIsCastles > 0)
 end
 
-local function isInit()
+local earlyCastleReported = false
+local function isInit(settingCastle)
   if not init then
+    if settingCastle and not earlyCastleReported then
+      earlyCastleReported = true
+      log(ERROR, "Custom castle changes were skipped because AIV Loader was not ready.")
+    end
     log(WARNING, "aivloader not initialized yet. Ignoring request.")
   end
   return init
@@ -366,7 +381,7 @@ return {
       for ai, v in pairs(config) do
         if type(v) == "table" then
           for castle, fileName in pairs(v) do
-            setAivForAi(ai, castle, fileName)
+            setAivForAi(ai, castle, fileName, true)
           end
         end
       end
@@ -378,7 +393,7 @@ return {
 
   -- ReadOnlyTable is preventing this from being prettier (we cannot expose 'api' because it becomes frozen)
   setAIVFileForAI = function(self, ai, castle, fileName)
-    if not isInit() then return end
+    if not isInit(true) then return end
     setAivForAi(ai, castle, fileName)
   end,
   disableAIVForAi = function(self, ai, castle)
@@ -396,7 +411,7 @@ return {
     end
   end,
   setMultipleAIVForAi = function(self, ai, castleToPathTable)
-    if not isInit() then return end
+    if not isInit(true) then return end
     for castleIndex, filePath in pairs(castleToPathTable) do
       setAivForAi(ai, castleIndex, filePath)
     end
