@@ -1,7 +1,1 @@
-# aivloader
-
-Bu uzantı, belirli yapay zekâlar için özel AIV dosyaları yüklemeyi sağlar.
-
-Bunun için `files` uzantısını kullanır.
-
-**Adil YZ kale seçimi** (varsayılan olarak kapalı): eşit derecede uygun kale planları arasından her yapay zekâ, çoğunlukla ilkini değil, rastgele birini seçer.
+Özel yapay zekâ kale düzenlerini yükler. Birden fazla düzen bir başlangıç konumuna eşit derecede uyduğunda yapay zekâ aralarından rastgele seçim yapabilir.

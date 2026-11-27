@@ -1,6 +1,6 @@
 tags.ai: IA
 tags.aiv: Châteaux IA
 tags.tools: Outils
-fair_castle_choice: 'Choix équitable du château IA'
-fair_castle_choice_descr: 'Si plusieurs plans de château conviennent aussi bien à la position de départ d’une IA, elle en choisit un au hasard avec le nombre aléatoire du jeu. Sans cette option, le jeu prend le plus souvent le premier des plans à égalité.'
+fair_castle_choice: Choix aléatoire entre châteaux IA aussi adaptés
+fair_castle_choice_descr: Lorsque plusieurs plans conviennent aussi bien au départ d’une IA, en choisir un au hasard.
 ai: IA

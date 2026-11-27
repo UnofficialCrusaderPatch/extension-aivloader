@@ -1,7 +1,1 @@
-# aivloader
-
-Ez a bővítmény egyéni AIV-fájlok betöltését teszi lehetővé bizonyos MI-khez.
-
-Ehhez a `files` bővítményt használja.
-
-**Igazságos MI-várválasztás** (alapból ki): az egyformán jól illő váralaprajzok közül minden MI véletlenszerűen választ, nem többnyire az elsőt.
+Egyéni MI-váralaprajzokat tölt be. Ha több alaprajz egyformán illik egy kezdőpozícióhoz, az MI véletlenszerűen választhat közülük.
