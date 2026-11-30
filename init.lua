@@ -289,29 +289,19 @@ local PERFECT_FIT = 999999
 
 -- The game keeps the first best-fitting castle it meets, scanning from a random plan.
 -- This records every fit score and picks among the best ones with the game's random byte modulo their count.
-local function uniqueScan(pattern)
-  local found, address = pcall(core.AOBScan, pattern)
-  if not found or address == nil or address == 0 then
-    return nil
-  end
-  local second = core.scanForAOB(pattern, address + 1)
-  if second ~= nil and second ~= 0 then
-    return nil
-  end
-  return address
-end
-
 local function enableFairCastleChoice()
   if modules["aiv-selector"] ~= nil then
     log(WARNING, "aivloader: aiv-selector is active and provides fair castle choice, fair castle choice stays off")
     return
   end
 
-  local rngSite = uniqueScan("0F B6 05 ? ? ? ? 53 55 56 57 8B F9 83 E0 07")
-  local scoreSite = uniqueScan("3D 3F 42 0F 00 74 36")
-  local chooseSite = uniqueScan("7C 0A C7 43 14 01 00 00 00 89 43 10")
-  if rngSite == nil or scoreSite == nil or chooseSite == nil then
-    log(ERROR, "Fair castle selection is off. The castle choice code could not be verified.")
+  local found, rngSite, scoreSite, chooseSite = pcall(function()
+    return core.AOBScan("0F B6 05 ? ? ? ? 53 55 56 57 8B F9 83 E0 07"),
+      core.AOBScan("3D 3F 42 0F 00 74 36"),
+      core.AOBScan("7C 0A C7 43 14 01 00 00 00 89 43 10")
+  end)
+  if not found or not rngSite or not scoreSite or not chooseSite then
+    log(ERROR, "Fair castle selection is off. The castle choice code was not found.")
     return
   end
   local rngPtr = core.readInteger(rngSite + 3)
