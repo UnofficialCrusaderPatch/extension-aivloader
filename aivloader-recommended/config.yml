@@ -1,0 +1,10 @@
+meta:
+  version: 1.0.0
+config-sparse:
+  modules:
+    aivloader:
+      config:
+        fair_castle_choice:
+          contents:
+            suggested-value: true
+  plugins: {}
