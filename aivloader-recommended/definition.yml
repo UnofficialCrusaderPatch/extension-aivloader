@@ -1,0 +1,16 @@
+name: aivloader-recommended
+display-name: AIV Loader Recommended
+author: gynt, TheRedDaemon & Krarilotus
+version: 1.0.0
+type: plugin
+game:
+- SHC==1.41
+- SHCE==1.41
+family:
+- name: aivloader
+meta:
+  version: 1.0.0
+dependencies:
+  framework: ^3.0.8
+  frontend: '>=1.0.17 <2.0.0'
+  aivloader: ^1.1.0
