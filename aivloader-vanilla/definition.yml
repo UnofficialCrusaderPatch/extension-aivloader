@@ -1,7 +1,7 @@
 name: aivloader-vanilla
 display-name: AIV Loader Vanilla
 author: gynt, TheRedDaemon & Krarilotus
-version: 1.0.0
+version: 1.1.0
 type: plugin
 game:
 - SHC==1.41

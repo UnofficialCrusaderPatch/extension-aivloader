@@ -1,7 +1,7 @@
 name: aivloader-recommended
 display-name: AIV Loader Recommended
 author: gynt, TheRedDaemon & Krarilotus
-version: 1.0.0
+version: 1.1.0
 type: plugin
 game:
 - SHC==1.41
